@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or 'Student Card Generator' }}</title>
+    <meta name="description" content="Create student ID cards using only Python, HTML and CSS. Upload a photo, enter details, and download as PNG." />
+    <link rel="canonical" href="/" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container">
+        <h1 class="brand">Student Card Generator</h1>
+      </nav>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <small>Built with Python, HTML & CSS • No JS required</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <p class="lead">Enter details, choose a photo, and instantly download a polished PNG card.</p>
+</section>
+
+<section class="grid">
+  <form class="card" action="/generate" method="post" enctype="multipart/form-data" aria-label="Student card form">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" type="text" placeholder="S123456" required />
+      </div>
+      <div class="field">
+        <label for="validUntil">Valid until</label>
+        <input id="validUntil" name="validUntil" type="date" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="department">Department</label>
+      <input id="department" name="department" type="text" placeholder="Computer Science" />
+    </div>
+
+    <div class="field">
+      <label for="photo">Photo</label>
+      <input id="photo" name="photo" type="file" accept="image/*" />
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Download PNG</button>
+      <button class="btn" type="reset">Reset</button>
+    </div>
+
+    <p class="hint">Your image is generated on the fly and never stored.</p>
+  </form>
+
+  <article class="card preview">
+    <h2>How it works</h2>
+    <ol>
+      <li>Fill the form with your details</li>
+      <li>Optionally upload a photo (square works best)</li>
+      <li>Click Download — a PNG will be generated server-side</li>
+    </ol>
+  </article>
+</section>
+{% endblock %}
